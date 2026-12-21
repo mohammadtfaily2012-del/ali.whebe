@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدرسة علي وهبة | Ali Wehbe School</title>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts (Tajawal) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #f8fafc;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    /* Navbar Header */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      background: #ffffff;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #1e3a8a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #475569;
+      font-weight: 700;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #2563eb;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      font-weight: 900;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+      opacity: 0.95;
+      max-width: 750px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .info-bar {
+      display: inline-flex;
+      gap: 20px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 10px 25px;
+      border-radius: 30px;
+      backdrop-filter: blur(5px);
+      font-weight: bold;
+      font-size: 0.95rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Info Cards & Sections Layout */
+    .sections-container, .grades-container, .school-info-container {
+      padding: 50px 5%;
+      text-align: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      font-size: 2rem;
+      color: #0f172a;
+      margin-bottom: 35px;
+      font-weight: 900;
+    }
+
+    .cards-grid {
+      display: flex;
+      gap: 25px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 30px 25px;
+      width: 320px;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e2e8f0;
+      text-align: right;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    .card .icon {
+      font-size: 2.3rem;
+      color: #2563eb;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      margin-bottom: 12px;
+      color: #1e293b;
+      font-size: 1.25rem;
+    }
+
+    .card p {
+      color: #64748b;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .tag {
+      background: #eff6ff;
+      color: #2563eb;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      display: inline-block;
+      margin-top: 15px;
+    }
+
+    .common-subjects {
+      background: #e0e7ff;
+      border: 2px dashed #6366f1;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      color: #3730a3;
+      font-weight: bold;
+    }
+
+    .common-subjects span {
+      background: white;
+      padding: 6px 16px;
+      border-radius: 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      color: #1e1b4b;
+    }
+
+    .weekly-tag {
+      background: #4f46e5 !important;
+      color: white !important;
+    }
+
+    .canteen-box {
+      background: #fef3c7;
+      border-right: 6px solid #f59e0b;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: right;
+      max-width: 600px;
+      margin: 0 auto 30px auto;
+    }
+
+    .canteen-box h3 {
+      color: #b45309;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-items {
+      display: flex;
+      gap: 20px;
+      font-weight: bold;
+      color: #78350f;
+    }
+
+    /* Tabs & Grades */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 35px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: none;
+      background: #e2e8f0;
+      color: #475569;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: #2563eb;
+      color: white;
+    }
+
+    .cycle-content {
+      display: none;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .cycle-content.active {
+      display: grid;
+    }
+
+    .grade-box {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      border-right: 5px solid #2563eb;
+      text-align: right;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      border-top: 1px solid #f1f5f9;
+      border-left: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .grade-box.highlight {
+      border-right-color: #f59e0b;
+      background: #fffdf2;
+    }
+
+    .grade-box h4 {
+      color: #1e3a8a;
+      margin-bottom: 8px;
+      font-size: 1.15rem;
+    }
+
+    .grade-box p {
+      color: #64748b;
+      font-size: 0.92rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 25px;
+      font-size: 0.95rem;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 15px;
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .info-bar {
+        flex-direction: column;
+        gap: 8px;
+      }
+      .card {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-graduation-cap"></i>
+      <span>مدرسة علي وهبة | Ali Wehbe School</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#hero">الرئيسية</a>
+      <a href="#sections">الأقسام</a>
+      <a href="#grades">الصفوف (1-9)</a>
+      <a href="#canteen">المقصف المدرسي</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <div class="hero-content">
+      <h1>مرحباً بكم في مدرسة علي وهبة</h1>
+      <p>تعليم متكامل باللغتين الفرنسية والإنجليزيّة من الصف الأول حتى التاسع الأساسي (EB1 - EB9 / البروفيه)</p>
+      
+      <div class="info-bar">
+        <div><i class="fa-regular fa-clock"></i> بداية الدوام: 7:45 صباحاً</div>
+        <div><i class="fa-solid fa-bell"></i> نهاية الدوام: 1:50 ظهراً</div>
+        <div><i class="fa-solid fa-calendar-xmark"></i> العطلة الأسبوعية: السبت والأحد</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Language Sections -->
+  <section id="sections" class="sections-container">
+    <h2>الأقسام التعليمية (Sections)</h2>
+    <div class="cards-grid">
+      
+      <!-- Section Française -->
+      <div class="card">
+        <div class="icon"><i class="fa-solid fa-language"></i></div>
+        <h3>Section Française (الفرع الفرنسي)</h3>
+        <p>Enseignement conforme au programme officiel (EB1 à EB9 / Brevet). Développer l'excellence et la maîtrise de la langue française.</p>
+        <span class="tag">EB1 - EB9 / Brevet</span>
+      </div>
+
+      <!-- English Section -->
+      <div class="card">
+        <div class="icon"><i class="fa-solid fa-globe"></i></div>
+        <h3>English Section (الفرع الإنكليزي)</h3>
+        <p>Comprehensive English curriculum focusing on STEM, advanced communication skills, and official exams preparation.</p>
+        <span class="tag">Grade 1 - Grade 9</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Grades Section (1 to 9) -->
+  <section id="grades" class="grades-container">
+    <h2>المراحل الدراسية (من 1 إلى 9)</h2>
+
+    <!-- Common Subjects Included -->
+    <div class="common-subjects">
+      <span class="weekly-tag"><i class="fa-solid fa-calendar-week"></i> حصة واحدة أسبوعياً لكل من:</span>
+      <span><i class="fa-solid fa-robot"></i> روبوتيك (Robotics)</span>
+      <span><i class="fa-solid fa-volleyball"></i> رياضة</span>
+      <span><i class="fa-solid fa-book-quran"></i> دين</span>
+    </div>
+    
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showCycle('cycle1', this)">الحلقة الأولى (1 - 3)</button>
+      <button class="tab-btn" onclick="showCycle('cycle2', this)">الحلقة الثانية (4 - 6)</button>
+      <button class="tab-btn" onclick="showCycle('cycle3', this)">المرحلة المتوسطة (7 - 9)</button>
+    </div>
+
+    <!-- Cycle 1 -->
+    <div id="cycle1" class="cycle-content active">
+      <div class="grade-box">
+        <h4>EB1 / Grade 1</h4>
+        <p>تأسيس القراءة والكتابة والرياضيات، مع حصة أسبوعية في الروبوتيك والرياضة والدين.</p>
+      </div>
+      <div class="grade-box">
+        <h4>EB2 / Grade 2</h4>
+        <p>تعزيز التعبير الشفهي والتفكير المنطقي، بالإضافة إلى الحصص الأسبوعية في الأنشطة والدين.</p>
+      </div>
+      <div class="grade-box">
+        <h4>EB3 / Grade 3</h4>
+        <p>تطوير مهارات الحساب والعلوم، مع الاستمرار بالحصص الأسبوعية للروبوتيك والرياضة والدين.</p>
+      </div>
+    </div>
+
+    <!-- Cycle 2 -->
+    <div id="cycle2" class="cycle-content">
+      <div class="grade-box">
+        <h4>EB4 / Grade 4</h4>
+        <p>تعميق المفاهيم العلمية واللغوية مع الحصة الأسبوعية في الروبوتيك والرياضة والدين.</p>
+      </div>
+      <div class="grade-box">
+        <h4>EB5 / Grade 5</h4>
+        <p>بدء المواد العلمية المتخصصة والتفكير التحليلي، وحصص الأنشطة الأسبوعية.</p>
+      </div>
+      <div class="grade-box">
+        <h4>EB6 / Grade 6</h4>
+        <p>ترسيخ المعلومات والتحضير السلس للانتقال للمرحلة المتوسطة.</p>
+      </div>
+    </div>
+
+    <!-- Cycle 3 -->
+    <div id="cycle3" class="cycle-content">
+      <div class="grade-box">
+        <h4>EB7 / Grade 7</h4>
+        <p>انطلاقة المرحلة المتوسطة: الفيزياء، الكيمياء، وعلوم الأحياء، مع حصص الروبوتيك والرياضة والدين الأسبوعية.</p>
+      </div>
+      <div class="grade-box">
+        <h4>EB8 / Grade 8</h4>
+        <p>تكثيف المناهج والتحضير المسبق لمتطلبات الشهادة المتوسطة.</p>
+      </div>
+      <div class="grade-box highlight">
+        <h4>EB9 / Grade 9 (Brevet)</h4>
+        <p>برنامج تحضيري شامل للامتحانات الرسمية للفرعين الفرنسي والإنكليزي.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Canteen Section -->
+  <section id="canteen" class="school-info-container">
+    <h2>المقصف المدرسي (الكافيتيريا)</h2>
+    <div class="canteen-box">
+      <h3><i class="fa-solid fa-utensils"></i> قائمة المناقيش اليومية:</h3>
+      <div class="menu-items">
+        <p>🧀 مناقيش جبنة: 100</p>
+        <p>🌿 مناقيش زعتر: 50</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 مدرسة علي وهبة - جميع الحقوق محفوظة.</p>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    function showCycle(cycleId, btnElement) {
+      const contents = document.querySelectorAll('.cycle-content');
+      contents.forEach(content => content.classList.remove('active'));
+
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+
+      document.getElementById(cycleId).classList.add('active');
+      btnElement.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
